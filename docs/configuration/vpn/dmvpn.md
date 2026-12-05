@@ -67,6 +67,15 @@ set interfaces tunnel tun100 source-interface 'eth0'
   interface when a connection with these hosts is established.
   :::
 
+The following conditions are checked at commit time, and the commit fails if
+any of them is not met:
+
+- The tunnel interface exists.
+- The tunnel encapsulation is `gre` and no `remote` address is configured,
+  that is, the tunnel is a multipoint (NBMA) tunnel.
+- The tunnel address uses a `/32` prefix.
+- `network-id` is configured for the tunnel.
+
 The tunnel interface subnet prefix should be announced by routing protocol
 from the hub nodes (e.g. BGP ‘network’ announce). This allows the routing
 protocol to decide which is the closest hub and determine the relay hub on
@@ -258,6 +267,26 @@ Next hop server information.
 ```{opcmd} show ip nhrp shortcut
 
 Shortcut information.
+```
+
+```{opcmd} reset ip nhrp cache
+
+Clear the dynamic cache entries.
+```
+
+```{opcmd} reset ip nhrp shortcut
+
+Clear the shortcut entries.
+```
+
+```{opcmd} show log protocol nhrp
+
+Show the `nhrpd` log for the current boot.
+```
+
+```{opcmd} monitor log protocol nhrp
+
+Follow the `nhrpd` log in real time.
 ```
 
 
