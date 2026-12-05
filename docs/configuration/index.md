@@ -12,6 +12,7 @@ highavailability/index
 interfaces/index
 loadbalancing/index
 nat/index
+netns/index
 policy/index
 pki/index
 protocols/index
