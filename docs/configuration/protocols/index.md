@@ -8,6 +8,7 @@ arp
 babel
 bfd
 bgp
+eigrp
 failover
 igmp-proxy
 isis
